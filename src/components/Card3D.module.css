@@ -1,0 +1,47 @@
+/* The outer wrapper gives perspective to whatever is inside */
+.wrapper {
+  /* This is like the "camera" distance */
+  perspective: 800px;
+
+  /* Center it on the page, this is just for demo */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  min-height: 100vh;
+  background: linear-gradient(135deg, #e5e7eb, #65686b);
+}
+
+/* The actual card that will be rotated */
+.card {
+  width: 320px;
+  padding: 2rem;
+  border-radius: 1.5rem;
+  background: #111827;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  /* Light border glow and shadow for depth */
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(255, 255, 255, 0.05);
+
+  /* Enable 3D transforms inside this element */
+  transform-style: preserve-3d;
+
+  /* Use a small rotation to fake a 3D look */
+  transform: rotateY(-15deg) rotateX(8deg) translateZ(0);
+
+  color: white;
+}
+
+/* Simple typography */
+.title {
+  margin: 0 0 0.5rem;
+  font-size: 1.5rem;
+  text-shadow: 0px 2px 4px rgba(254, 0, 0, 0.7);
+}
+
+.text {
+  margin: 0;
+  color: #f7f9fc;
+  line-height: 1.2;
+}
